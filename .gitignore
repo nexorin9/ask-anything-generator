@@ -1,0 +1,39 @@
+# Environment variables
+.env
+venv/
+.venv/
+
+# Node modules
+node_modules/
+
+# Build artifacts
+dist/
+build/
+coverage/
+.next/
+.nuxt/
+target/
+
+# Data and logs
+data/
+logs/
+
+# Cache
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Round metadata (should not be in project)
+score.json
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db

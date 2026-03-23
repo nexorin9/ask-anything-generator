@@ -1,0 +1,58 @@
+{
+  "env": {
+    "node": true,
+    "es2021": true,
+    "mocha": true
+  },
+  "extends": "airbnb-base",
+  "parserOptions": {
+    "ecmaVersion": 2021,
+    "sourceType": "module"
+  },
+  "rules": {
+    "max-len": ["warn", { "code": 120, "ignoreStrings": true, "ignoreTemplateLiterals": true }],
+    "no-console": "off",
+    "consistent-return": "off",
+    "func-names": "off",
+    "object-shorthand": "off",
+    "no-shadow": "off",
+    "arrow-parens": ["error", "as-needed"],
+    "linebreak-style": "off",
+    "quote-props": ["warn", "consistent-as-needed"],
+    "import/extensions": [
+      "error",
+      "ignorePackages",
+      {
+        "js": "always",
+        "ts": "always"
+      }
+    ],
+    "no-underscore-dangle": "off",
+    "no-param-reassign": ["error", { "props": false }],
+    "no-use-before-define": ["error", { "functions": false, "classes": false }],
+    "prefer-destructuring": ["error", { "VariableDeclarator": { "array": false, "object": true }, "AssignmentExpression": { "array": true, "object": true } }, { "enforceForRenamedProperties": false }],
+    "comma-dangle": ["error", "always-multiline"],
+    "no-multi-spaces": ["error", { "ignoreEOLComments": true }],
+    "space-in-parens": ["error", "never"],
+    "space-infix-ops": "error",
+    "spaced-comment": ["error", "always", { "markers": ["/"] }],
+    "no-await-in-loop": "off",
+    "no-restricted-syntax": ["error", "ForInStatement", "LabeledStatement", "WithStatement"],
+    "import/prefer-default-export": "off",
+    "no-useless-escape": "off",
+    "no-plusplus": "off",
+    "radix": "off",
+    "no-promise-executor-return": "off",
+    "implicit-arrow-linebreak": "off"
+  },
+  "ignorePatterns": [
+    "node_modules/",
+    "dist/",
+    "build/",
+    "coverage/",
+    "data/",
+    "logs/",
+    "tmp/",
+    ".cache/"
+  ]
+}

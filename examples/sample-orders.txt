@@ -1,0 +1,40 @@
+# 示例医嘱数据
+
+## 示例 1：高血压治疗
+硝苯地平 10mg po tid
+氨氯地平 5mg po qd
+替米沙坦 40mg po qd
+
+## 示例 2：糖尿病治疗
+二甲双胍 0.5g po tid
+胰岛素 10u 皮下注射 bid
+阿卡波糖 50mg po tid
+
+## 示例 3：细菌感染
+青霉素 80万单位 im bid
+阿莫西林 1g po tid
+左氧氟沙星 0.5g ivgtt qd
+
+## 示例 4：心血管疾病
+阿司匹林 0.1g po qd
+氯吡格雷 75mg po qd
+阿托伐他汀 20mg po qn
+
+## 示例 5：消化系统疾病
+奥美拉唑 20mg po qd
+莫沙必利 5mg po tid
+蒙脱石散 3g po tid
+
+## 示例 6：混合医嘱
+头孢曲松 2.0g ivgtt qd
+氯化钠注射液 100ml ivgtt qd
+维生素C 2.0g ivgtt qd
+
+## 示例 7：简单医嘱
+布洛芬 0.4g po q6h
+对乙酰氨基酚 0.5g po tid
+
+## 示例 8：呼吸系统疾病
+沙丁胺醇 0.1mg inh q6h
+异丙托溴铵 0.25mg inh bid
+孟鲁司特 10mg po qn

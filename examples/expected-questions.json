@@ -1,0 +1,29 @@
+{
+  "sample": "高血压治疗",
+  "description": "高血压药物治疗示例的预期输出",
+  "conditions": [
+    "高血压"
+  ],
+  "questions": [
+    {
+      "category": "过敏史",
+      "text": "您对本次医嘱中的药品是否过敏？",
+      "priority": "高"
+    },
+    {
+      "category": "现病史",
+      "text": "是否有头晕、头痛、胸闷等症状？",
+      "priority": "高"
+    },
+    {
+      "category": "用药史",
+      "text": "您目前是否正在服用其他药物？",
+      "priority": "中"
+    },
+    {
+      "category": "禁忌症",
+      "text": "孕妇或计划怀孕的患者禁用某些降压药，您是否怀孕或计划怀孕？",
+      "priority": "高"
+    }
+  ]
+}

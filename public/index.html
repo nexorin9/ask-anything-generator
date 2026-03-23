@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>医嘱-问诊问题生成器</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/normalize.css@8.0.1/normalize.min.css">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+    }
+
+    .container {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+      padding: 40px;
+    }
+
+    h1 {
+      margin: 0 0 10px 0;
+      color: #2c3e50;
+      font-size: 28px;
+      text-align: center;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #7f8c8d;
+      margin-bottom: 30px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #34495e;
+      font-weight: 600;
+    }
+
+    textarea {
+      width: 100%;
+      height: 150px;
+      padding: 12px 16px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      resize: vertical;
+      transition: border-color 0.3s;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: #3498db;
+    }
+
+    .examples {
+      margin-top: 10px;
+    }
+
+    .examples h4 {
+      margin: 0 0 8px 0;
+      color: #3498db;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .examples button {
+      background: #ecf0f1;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      margin-right: 8px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 12px;
+      transition: background 0.3s;
+    }
+
+    .examples button:hover {
+      background: #bdc3c7;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 14px 24px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 20px rgba(52, 152, 219, 0.4);
+    }
+
+    .btn-secondary {
+      background: #ecf0f1;
+      color: #7f8c8d;
+    }
+
+    .btn-secondary:hover {
+      background: #bdc3c7;
+    }
+
+    .result-section {
+      margin-top: 40px;
+      display: none;
+    }
+
+    .result-section.active {
+      display: block;
+      animation: fadeIn 0.3s;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .result-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid #ecf0f1;
+    }
+
+    .result-header h2 {
+      margin: 0;
+      color: #2c3e50;
+      font-size: 20px;
+    }
+
+    .badge {
+      background: #3498db;
+      color: white;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+    }
+
+    .condition-list {
+      background: #f8f9fa;
+      border-radius: 8px;
+      padding: 15px;
+      margin-bottom: 20px;
+    }
+
+    .condition-list h4 {
+      margin: 0 0 10px 0;
+      color: #34495e;
+      font-size: 14px;
+    }
+
+    .condition-list ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .condition-list li {
+      margin-bottom: 5px;
+      color: #27ae60;
+      font-size: 14px;
+    }
+
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .question-card {
+      background: white;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 15px 20px;
+      transition: all 0.3s;
+    }
+
+    .question-card:hover {
+      border-color: #3498db;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .question-card.priority-high {
+      border-left: 4px solid #e74c3c;
+    }
+
+    .question-card.priority-medium {
+      border-left: 4px solid #f39c12;
+    }
+
+    .question-card.priority-low {
+      border-left: 4px solid #27ae60;
+    }
+
+    .question-category {
+      display: inline-block;
+      background: #3498db;
+      color: white;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      margin-bottom: 8px;
+    }
+
+    .question-text {
+      color: #2c3e50;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .priority-badge {
+      float: right;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .priority-high .priority-badge {
+      background: #e74c3c;
+      color: white;
+    }
+
+    .priority-medium .priority-badge {
+      background: #f39c12;
+      color: white;
+    }
+
+    .priority-low .priority-badge {
+      background: #27ae60;
+      color: white;
+    }
+
+    .error-message {
+      background: #fee2e2;
+      color: #e74c3c;
+      padding: 15px 20px;
+      border-radius: 8px;
+      margin-top: 20px;
+      display: none;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 20px;
+      color: #7f8c8d;
+      display: none;
+    }
+
+    .spinner {
+      border: 3px solid #ecf0f1;
+      border-top: 3px solid #3498db;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .json-output {
+      background: #2d3436;
+      color: #dfe6e9;
+      padding: 15px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 12px;
+      font-family: 'Courier New', monospace;
+      margin-top: 15px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🏥 医嘱-问诊问题生成器</h1>
+    <p class="subtitle">自动从医嘱文本生成患者应该被询问的问题清单</p>
+
+    <div class="form-group">
+      <label for="ordersInput">输入医嘱文本</label>
+      <textarea id="ordersInput" placeholder="例如：
+青霉素 80万单位 im bid
+对乙酰氨基酚 0.5g po tid
+二甲双胍 0.5g po bid"></textarea>
+
+      <div class="examples">
+        <h4>📋 示例医嘱 (点击使用)：</h4>
+        <div class="example-buttons">
+          <button onclick="useExample('高血压治疗')">
+            高血压治疗
+          </button>
+          <button onclick="useExample('糖尿病治疗')">
+            糖尿病治疗
+          </button>
+          <button onclick="useExample('细菌感染')">
+            细菌感染
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="generateQuestions()">
+        🚀 生成问题
+      </button>
+      <button class="btn btn-secondary" onclick="toggleJson()">
+        📄 查看 JSON
+      </button>
+    </div>
+
+    <div class="error-message" id="errorMessage"></div>
+
+    <div class="loading" id="loading">
+      <div class="spinner"></div>
+      <p>正在分析医嘱...</p>
+    </div>
+
+    <div class="result-section" id="resultSection">
+      <div class="result-header">
+        <h2>📋 问诊问题清单</h2>
+        <span class="badge" id="questionCount">0 个问题</span>
+      </div>
+
+      <div class="condition-list" id="conditionList">
+        <h4>推断的诊断/症状：</h4>
+        <ul></ul>
+      </div>
+
+      <div class="questions-list" id="questionsList"></div>
+    </div>
+
+    <div class="json-output" id="jsonOutput"></div>
+  </div>
+
+  <script type="module">
+    // 示例医嘱数据
+    const examples = {
+      '高血压治疗': [
+        '硝苯地平 10mg po tid',
+        '氨氯地平 5mg po qd',
+        '替米沙坦 40mg po qd'
+      ].join('\n'),
+      '糖尿病治疗': [
+        '二甲双胍 0.5g po tid',
+        '胰岛素 10u 皮下注射 bid',
+        '阿卡波糖 50mg po tid'
+      ].join('\n'),
+      '细菌感染': [
+        '青霉素 80万单位 im bid',
+        '阿莫西林 1g po tid',
+        '左氧氟沙星 0.5g ivgtt qd'
+      ].join('\n')
+    };
+
+    // 使用示例
+    function useExample(type) {
+      document.getElementById('ordersInput').value = examples[type];
+    }
+
+    // 切换 JSON 显示
+    function toggleJson() {
+      const output = document.getElementById('jsonOutput');
+      output.style.display = output.style.display === 'none' ? 'block' : 'none';
+    }
+
+    // 生成问题
+    async function generateQuestions() {
+      const ordersInput = document.getElementById('ordersInput').value.trim();
+      const resultSection = document.getElementById('resultSection');
+      const loading = document.getElementById('loading');
+      const errorMessage = document.getElementById('errorMessage');
+      const questionsList = document.getElementById('questionsList');
+      const conditionList = document.getElementById('conditionList');
+      const questionCount = document.getElementById('questionCount');
+
+      // 验证输入
+      if (!ordersInput) {
+        showError('请输入医嘱文本');
+        return;
+      }
+
+      // 重置状态
+      errorMessage.style.display = 'none';
+      resultSection.classList.remove('active');
+      loading.style.display = 'block';
+
+      try {
+        const response = await fetch('/api/questions', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            orders: ordersInput
+          })
+        });
+
+        const data = await response.json();
+
+        loading.style.display = 'none';
+
+        if (!data.success) {
+          showError(data.error?.message || '生成问题失败');
+          return;
+        }
+
+        // 渲染结果
+        renderResults(data.data.results[0]);
+
+      } catch (error) {
+        loading.style.display = 'none';
+        showError('请求失败: ' + error.message + '. 请检查服务器是否启动');
+      }
+    }
+
+    // 渲染结果
+    function renderResults(result) {
+      const resultSection = document.getElementById('resultSection');
+      const conditionList = document.getElementById('conditionList');
+      const questionsList = document.getElementById('questionsList');
+      const questionCount = document.getElementById('questionCount');
+      const jsonOutput = document.getElementById('jsonOutput');
+
+      // 条件列表
+      if (result.conditions && result.conditions.length > 0) {
+        conditionList.style.display = 'block';
+        const ul = conditionList.querySelector('ul');
+        ul.innerHTML = result.conditions
+          .map(cond => `<li>${cond}</li>`)
+          .join('');
+      } else {
+        conditionList.style.display = 'none';
+      }
+
+      // 问题列表
+      const questions = result.questions || [];
+      questionsList.innerHTML = questions
+        .map((q, index) => `
+          <div class="question-card priority-${q.priority || 'medium'}">
+            <span class="question-category">${q.category || '一般'}</span>
+            <span class="priority-badge">${q.priority || '中'}</span>
+            <div class="question-text">${q.text || ''}</div>
+          </div>
+        `)
+        .join('');
+
+      // 问题数量
+      questionCount.textContent = `${questions.length} 个问题`;
+
+      // JSON 输出
+      jsonOutput.textContent = JSON.stringify(result, null, 2);
+
+      // 显示结果
+      resultSection.classList.add('active');
+    }
+
+    // 显示错误
+    function showError(message) {
+      const errorMessage = document.getElementById('errorMessage');
+      errorMessage.textContent = message;
+      errorMessage.style.display = 'block';
+    }
+  </script>
+</body>
+</html>
